@@ -120,7 +120,7 @@ Non-periodic axes are padded by the kernel's `radius`, so `truncate` sets
 the accuracy for kernels with unbounded support. To pad with a constant $p$
 instead of zeros, use
  
-$$C_p(x) = C_0(x - p) + p\, \hat k(0),$$
+$$C_p(x) = C_0(x - p) + p \hat k(0),$$
  
 where $C_0$ is the convolution with `pad_mode='zero'`.
  
