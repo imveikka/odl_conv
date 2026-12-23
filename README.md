@@ -124,7 +124,7 @@ $$C_p(x) = C_0(x - p) + p \hat k(0),$$
  
 where $C_0$ is the convolution with `pad_mode='zero'`.
  
-Properties:
+### Properties
  
 - **Adjoint:** `C.adjoint` is exact for every `pad_mode` and every kernel
   (correlation, then folding the padding back).
