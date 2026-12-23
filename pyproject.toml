@@ -1,0 +1,20 @@
+[project]
+name = "odl_conv"
+version = "0.1.0"
+description = "Spatial filtering on ODLspaces with kernels defined by their Fourier transforms."
+readme = "README.md"
+authors = [
+    { name = "Veikka Immonen" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "odl>=1.0.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+sdl = "sdl:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
