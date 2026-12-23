@@ -113,7 +113,7 @@ output is on the same grid as the input.
 | `'zero'` | zeros |
 | `'order0'` | the outmost values repeated |
 | `'periodic'` | periodic (no padding needed; exact) |
-| `'symmetric'` | mirror, outmost values doubled (as |
+| `'symmetric'` | mirror, outmost values doubled |
 | `'reflect'` | mirror, outmost values not doubled |
  
 Non-periodic axes are padded by the kernel's `radius`, so `truncate` sets
