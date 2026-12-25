@@ -40,14 +40,14 @@ pip install -e .
 Every kernel $k$ is real and centered at $x = 0$. It is defined by its
 spectrum
  
-$$\hat k(\omega) = \int k(x)\, e^{-i \omega \cdot x}\, dx ,$$
+$$\hat k(\omega) = \int k(x) e^{-i \omega \cdot x} dx ,$$
  
 and the smoothing kernels have $\hat k(0) = 1$. Parameters are given as a
 single value or one value per axis, in physical units.
  
 | Kernel | Spatial form (per axis) | Spectrum (per axis) |
 |---|---|---|
-| `Gaussian(s, truncate=8.0)` | $\dfrac{1}{\sqrt{2\pi}\, s}\, e^{-x^2 / (2 s^2)}$ | $e^{-s^2 \omega^2 / 2}$ |
+| `Gaussian(s, truncate=8.0)` | $\dfrac{1}{\sqrt{2\pi} s} e^{-x^2 / (2 s^2)}$ | $e^{-s^2 \omega^2 / 2}$ |
 | `Rectangle(s)` | $\dfrac{1}{s}$ for $\lvert x \rvert < s/2$, else $0$ | $\dfrac{\sin(\omega s / 2)}{\omega s / 2}$ |
 | `Shift(t)` | $\delta(x - t)$ | $e^{-i \omega t}$ |
 | `Derivative(order)` | $\partial^{n}$ (with $n$ = `order`) | $(i \omega)^{n}$ |
@@ -63,10 +63,10 @@ All operations act pointwise on the spectra:
 | Expression | Spectrum | Meaning |
 |---|---|---|
 | `K1 + K2`, `K1 - K2` | $\hat k_1 \pm \hat k_2$ | sum of kernels |
-| `c * K`, `K / c` ($c$ real) | $c\, \hat k$, $\hat k / c$ | scaled kernel |
+| `c * K`, `K / c` ($c$ real) | $c \hat k$, $\hat k / c$ | scaled kernel |
 | `K + c` | $\hat k + c$ | adds $c \cdot$ `Identity()` |
 | `K1 * K2` | $\hat k_1 \hat k_2$ | kernels convolved with each other, $k_1 * k_2$ |
-| `K ** n` | $\hat k^{\,n}$ | $n$-fold product; `K ** -n` is `1 / K ** n` |
+| `K ** n` | $\hat k^{n}$ | $n$-fold product; `K ** -n` is `1 / K ** n` |
 | `K1 / K2`, `c / K` | $\hat k_1 / \hat k_2$ | deconvolution; $\hat k_2$ must be real and strictly positive |
 | `abs(K)` | $\lvert \hat k \rvert$ | magnitude of the spectrum |
 | `K.conj()` | $\overline{\hat k}$ | reflected kernel $k(-x)$ (cross-correlation) |
@@ -101,7 +101,7 @@ odl_conv.Convolution(space, kernel, pad_mode='order0')
  
 computes
  
-$$(k * f)(x) = \int k(x - y)\, f(y)\, dy$$
+$$(k * f)(x) = \int k(x - y) f(y) dy$$
  
 on a uniform ODL space by multiplying with $\hat k$ on a padded grid. The
 output is on the same grid as the input.
